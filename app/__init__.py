@@ -11,6 +11,7 @@ import time
 from flask import Flask, g, request
 
 from . import db
+from .auth import auth_bp
 from .routes import bp, REQUEST_COUNT
 
 
@@ -36,6 +37,7 @@ def create_app(config: dict | None = None) -> Flask:
     log = logging.getLogger("app")
 
     app.register_blueprint(bp)
+    app.register_blueprint(auth_bp)          # moduł logowania
 
     # --- prosty log każdego żądania (metoda, ścieżka, kod, czas) ---
     @app.before_request
