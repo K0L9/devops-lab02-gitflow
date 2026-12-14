@@ -11,6 +11,7 @@ import time
 from flask import Flask, g, request
 
 from . import db
+from .auth import auth_bp
 from .routes import bp, REQUEST_COUNT
 
 
@@ -27,7 +28,7 @@ def configure_logging(app_env: str) -> None:
 def create_app(config: dict | None = None) -> Flask:
     app = Flask(__name__)
     app.config["APP_ENV"] = os.getenv("APP_ENV", "development")
-    app.config["APP_VERSION"] = os.getenv("APP_VERSION", "0.1.0")
+    app.config["APP_VERSION"] = os.getenv("APP_VERSION", "1.0.0")
     app.config["TESTING"] = False
     if config:
         app.config.update(config)
@@ -36,6 +37,7 @@ def create_app(config: dict | None = None) -> Flask:
     log = logging.getLogger("app")
 
     app.register_blueprint(bp)
+    app.register_blueprint(auth_bp)          # moduł logowania
 
     # --- prosty log każdego żądania (metoda, ścieżka, kod, czas) ---
     @app.before_request

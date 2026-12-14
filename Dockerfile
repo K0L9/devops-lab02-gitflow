@@ -33,7 +33,7 @@ RUN pip install -r requirements-dev.txt
 
 # ---------- Etap 3: base ----------
 FROM python:${PYTHON_VERSION}-slim AS base
-ARG APP_VERSION=0.1.0
+ARG APP_VERSION=1.0.0
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PATH="/opt/venv/bin:$PATH" \
