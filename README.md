@@ -2,7 +2,7 @@
 
 Aplikacja Flask + PostgreSQL z Lab 1, rozwijana zgodnie z modelem **Gitflow**.
 
-Wersja: **1.0.0**
+Wersja: **1.0.1**
 
 ## Funkcje
 

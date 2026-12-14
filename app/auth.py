@@ -27,7 +27,7 @@ def validate_credentials(username: str, password: str) -> list[str]:
     errors = []
     if not USERNAME_RE.match(username):
         errors.append("Login: 3-32 znaki, litery, cyfry, '_' lub '.'")
-    if len(password) <= MIN_PASSWORD_LENGTH:
+    if len(password) < MIN_PASSWORD_LENGTH:          # hotfix: było "<=" (odrzucało 8 znaków)
         errors.append(f"Hasło musi mieć co najmniej {MIN_PASSWORD_LENGTH} znaków")
     return errors
 
