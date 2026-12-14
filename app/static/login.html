@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <title>Logowanie – Notatnik</title>
+  <style>
+    body { font-family: "Segoe UI", sans-serif; background: #eef1f5; display: flex;
+           justify-content: center; align-items: center; height: 100vh; margin: 0; }
+    form { background: #fff; padding: 32px 36px; border-radius: 10px; width: 320px;
+           box-shadow: 0 4px 18px rgba(0,0,0,.08); }
+    h1 { font-size: 22px; margin: 0 0 20px; }
+    label { display: block; font-size: 14px; margin: 12px 0 4px; }
+    input { width: 100%; padding: 8px 10px; font-size: 15px; box-sizing: border-box;
+            border: 1px solid #c7ccd4; border-radius: 6px; }
+    button { margin-top: 20px; width: 100%; padding: 10px; font-size: 15px; border: 0;
+             border-radius: 6px; background: #1f6feb; color: #fff; cursor: pointer; }
+    #message { margin-top: 16px; font-size: 14px; min-height: 20px; }
+    .error { color: #c62828; } .ok { color: #2e7d32; }
+    .hint { color: #777; font-size: 12px; margin-top: 14px; }
+  </style>
+</head>
+<body>
+  <form id="login-form" novalidate>
+    <h1>Logowanie</h1>
+    <label for="username">Login</label>
+    <input id="username" name="username" autocomplete="username">
+    <label for="password">Hasło</label>
+    <input id="password" name="password" type="password" autocomplete="current-password">
+    <button type="submit">Zaloguj</button>
+    <div id="message"></div>
+    <div class="hint">Konto demo: admin / haslo123</div>
+  </form>
+  <script src="/static/login.js"></script>
+</body>
+</html>
