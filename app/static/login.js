@@ -7,7 +7,7 @@ function validate(username, password) {
   if (!USERNAME_RE.test(username)) {
     errors.push("Login: 3-32 znaki, litery, cyfry, '_' lub '.'");
   }
-  if (password.length <= MIN_PASSWORD_LENGTH) {
+  if (password.length < MIN_PASSWORD_LENGTH) {   // hotfix: było "<="
     errors.push(`Hasło musi mieć co najmniej ${MIN_PASSWORD_LENGTH} znaków`);
   }
   return errors;
