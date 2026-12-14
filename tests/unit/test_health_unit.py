@@ -18,7 +18,7 @@ def test_health_ok_when_db_connected(client, monkeypatch):
     resp = client.get("/health")
     assert resp.status_code == 200
     assert resp.get_json() == {
-        "status": "ok", "database": "connected", "app_env": "test", "version": "1.0.0"
+        "status": "ok", "database": "connected", "app_env": "test", "version": "1.0.1"
     }
 
 

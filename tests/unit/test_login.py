@@ -29,3 +29,22 @@ def test_invalid_username_returns_400(client):
 def test_wrong_password_returns_401(client):
     resp = client.post("/api/login", json={"username": "admin", "password": "zlehaslo123"})
     assert resp.status_code == 401
+
+
+# --- testy regresyjne dla hotfix/fix-login-error (v1.0.1) ---
+
+def test_password_with_exact_min_length_passes_validation(client):
+    """Hasło o długości dokładnie MIN_PASSWORD_LENGTH (8) musi być akceptowane."""
+    resp = client.post("/api/login", json={"username": "admin", "password": "x" * 8})
+    assert resp.status_code == 401          # walidacja OK, tylko złe hasło
+
+
+def test_demo_account_can_log_in(client):
+    resp = client.post("/api/login", json={"username": "admin", "password": "haslo123"})
+    assert resp.status_code == 200
+    assert resp.get_json()["user"] == "admin"
+
+
+def test_too_short_password_is_still_rejected(client):
+    resp = client.post("/api/login", json={"username": "admin", "password": "x" * 7})
+    assert resp.status_code == 400

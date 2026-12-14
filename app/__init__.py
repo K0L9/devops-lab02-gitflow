@@ -28,7 +28,7 @@ def configure_logging(app_env: str) -> None:
 def create_app(config: dict | None = None) -> Flask:
     app = Flask(__name__)
     app.config["APP_ENV"] = os.getenv("APP_ENV", "development")
-    app.config["APP_VERSION"] = os.getenv("APP_VERSION", "1.0.0")
+    app.config["APP_VERSION"] = os.getenv("APP_VERSION", "1.0.1")
     app.config["TESTING"] = False
     if config:
         app.config.update(config)
